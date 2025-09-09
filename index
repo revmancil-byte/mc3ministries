@@ -1,0 +1,345 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Mail, Phone, MapPin, HeartHandshake, BookOpen, Users, Share2, Linkedin, Facebook, Instagram, ArrowRight, ChevronRight } from "lucide-react";
+
+// Color tokens (aligned to user's palette preferences)
+const colors = {
+  teal: "#088fb8", // primary accent
+  deepTeal: "#11595a", // secondary accent
+  olive: "#729944", // optional accent from Frontline palette
+  charcoal: "#0f172a", // slate-900-ish
+  ink: "#111827", // neutral dark text
+  bone: "#f8fafc", // light bg
+  gold: "#d4af37", // subtle accent for highlights
+};
+
+export default function MC3MinistriesSite() {
+  return (
+    <div className="min-h-screen bg-white text-slate-800">
+      {/* Navigation */}
+      <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 border-b">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+          <div className="flex items-center gap-3">
+            {/* Placeholder logo mark */}
+            <div
+              aria-label="MC3 logo"
+              className="h-9 w-9 grid place-items-center rounded-xl ring-1 ring-slate-200"
+              style={{ background: `conic-gradient(from 180deg at 50% 50%, ${colors.teal}, ${colors.deepTeal})` }}
+            >
+              <span className="text-white font-black">MC3</span>
+            </div>
+            <span className="font-bold tracking-tight text-lg">MC3 Ministries</span>
+          </div>
+          <div className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#mission" className="hover:text-slate-900">Mission</a>
+            <a href="#ministries" className="hover:text-slate-900">Ministries</a>
+            <a href="#events" className="hover:text-slate-900">Events</a>
+            <a href="#partner" className="hover:text-slate-900">Partner</a>
+            <a href="#contact" className="hover:text-slate-900">Contact</a>
+            <Button className="rounded-2xl px-5" style={{ backgroundColor: colors.teal }}>
+              Donate
+            </Button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0" aria-hidden>
+          <svg className="absolute -top-24 right-0 opacity-20" width="600" height="600" viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="300" fill={colors.bone} />
+            <circle cx="300" cy="300" r="240" stroke={colors.teal} strokeWidth="1.5" fill="none" />
+            <circle cx="300" cy="300" r="180" stroke={colors.deepTeal} strokeWidth="1.5" fill="none" />
+          </svg>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <p className="uppercase tracking-widest text-xs font-semibold text-slate-500">Christ-Centered • Community-Driven</p>
+            <h1 className="mt-4 text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+              Equipping Believers. Serving Communities. <span style={{ color: colors.teal }}>Advancing the Gospel.</span>
+            </h1>
+            <p className="mt-5 text-lg text-slate-600 max-w-xl">
+              MC3 Ministries (Mancil Carroll III Ministries) exists to proclaim Jesus, develop leaders, and practically love our neighbors across North Texas and beyond.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button className="rounded-2xl" style={{ backgroundColor: colors.teal }}>
+                Join the Mission
+              </Button>
+              <Button variant="outline" className="rounded-2xl">
+                Invite to Speak <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+            <div className="mt-6 flex items-center gap-4 text-sm text-slate-500">
+              <div className="flex items-center gap-2"><HeartHandshake className="h-4 w-4" /> Partnerships</div>
+              <div className="flex items-center gap-2"><Users className="h-4 w-4" /> Community Outreach</div>
+              <div className="flex items-center gap-2"><BookOpen className="h-4 w-4" /> Teaching & Discipleship</div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+            <Card className="rounded-2xl shadow-xl border-0 ring-1 ring-slate-200">
+              <CardHeader>
+                <CardTitle className="text-xl">Scripture Focus</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <blockquote className="text-slate-700 leading-relaxed">
+                  "For we are his workmanship, created in Christ Jesus for good works, which God prepared beforehand, that we should walk in them." 
+                  <span className="block mt-2 text-sm text-slate-500">— Ephesians 2:10</span>
+                </blockquote>
+                <div className="mt-6 p-4 rounded-xl" style={{ backgroundColor: colors.bone }}>
+                  <p className="text-sm text-slate-600">
+                    From pulpit to the public square: MC3 Ministries bridges biblical truth with compassionate action.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Mission & Values */}
+      <section id="mission" className="py-16 md:py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-5 gap-10">
+            <div className="md:col-span-2">
+              <h2 className="text-3xl font-bold tracking-tight">Our Mission</h2>
+              <p className="mt-4 text-slate-600">
+                To proclaim the message of Jesus Christ, equip believers for growth, and empower communities through service, outreach, and leadership development.
+              </p>
+              <div className="mt-6">
+                <Button className="rounded-2xl" style={{ backgroundColor: colors.deepTeal }}>Read the Vision</Button>
+              </div>
+            </div>
+            <div className="md:col-span-3 grid sm:grid-cols-2 gap-6">
+              {[
+                { title: "Faith", desc: "Rooted in Scripture and prayer.", icon: BookOpen },
+                { title: "Service", desc: "Meeting spiritual and practical needs.", icon: HeartHandshake },
+                { title: "Leadership", desc: "Raising up marketplace & ministry leaders.", icon: Users },
+                { title: "Restoration", desc: "Hope and healing for the broken.", icon: Share2 },
+              ].map((v) => (
+                <Card key={v.title} className="rounded-2xl border-0 ring-1 ring-slate-200">
+                  <CardHeader className="pb-2">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 grid place-items-center rounded-xl" style={{ backgroundColor: colors.bone }}>
+                        <v.icon className="h-5 w-5" style={{ color: colors.teal }} />
+                      </div>
+                      <CardTitle className="text-lg">{v.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0 text-slate-600">{v.desc}</CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ministries */}
+      <section id="ministries" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-6 mb-10">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">Ministries & Programs</h2>
+              <p className="mt-3 text-slate-600">From preaching and leadership coaching to youth outreach and community care.</p>
+            </div>
+            <Button variant="outline" className="rounded-2xl">Explore More <ChevronRight className="ml-1 h-4 w-4" /></Button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Preaching & Teaching",
+                copy: "Gospel-centered sermons, conferences, and Bible intensives tailored for churches and events.",
+                cta: "Invite to Speak",
+              },
+              {
+                title: "Leadership Development",
+                copy: "Workshops and cohorts equipping ministry and marketplace leaders with biblical wisdom.",
+                cta: "Start a Cohort",
+              },
+              {
+                title: "Community Outreach",
+                copy: "Partnership-driven service: food distribution, mentoring, senior support, and more.",
+                cta: "Partner with Us",
+              },
+              {
+                title: "Youth & Family",
+                copy: "After-school programs, tutoring, sports outreach, and family strengthening initiatives.",
+                cta: "Get Involved",
+              },
+              {
+                title: "Resources & Publishing",
+                copy: "Books, devotionals, and media that encourage, equip, and inspire.",
+                cta: "Browse Resources",
+              },
+              {
+                title: "Prayer & Care",
+                copy: "Intercessory prayer, counseling referrals, and compassionate care teams.",
+                cta: "Request Prayer",
+              },
+            ].map((m) => (
+              <Card key={m.title} className="rounded-2xl border-0 ring-1 ring-slate-200 hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <CardTitle className="text-xl">{m.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-slate-600 mb-4">{m.copy}</p>
+                  <Button className="rounded-2xl" style={{ backgroundColor: colors.teal }}>{m.cta}</Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Events Placeholder */}
+      <section id="events" className="py-16 md:py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="md:flex items-end justify-between mb-10">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">Upcoming Events</h2>
+              <p className="mt-3 text-slate-600">Gatherings, conferences, and outreach opportunities.</p>
+            </div>
+            <Button variant="outline" className="rounded-2xl">View Calendar</Button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[1,2,3].map((i) => (
+              <Card key={i} className="rounded-2xl border-0 ring-1 ring-slate-200">
+                <CardHeader>
+                  <CardTitle className="text-lg">Sample Event {i}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-slate-600">Date • Location • Brief description of the event and who it's for.</p>
+                  <div className="mt-4 flex gap-3">
+                    <Button className="rounded-2xl" style={{ backgroundColor: colors.deepTeal }}>Register</Button>
+                    <Button variant="outline" className="rounded-2xl">Details</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Partner / Donate */}
+      <section id="partner" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">Partner with MC3 Ministries</h2>
+              <p className="mt-4 text-slate-600">
+                Your generosity fuels preaching, discipleship, and compassionate outreach across our cities. Give once or become a monthly partner.
+              </p>
+              <ul className="mt-5 space-y-2 text-slate-600 list-disc list-inside">
+                <li>Tax-deductible giving via Stripe/PayPal/Church platforms</li>
+                <li>Transparent impact updates and stories</li>
+                <li>Opportunities to volunteer and serve on teams</li>
+              </ul>
+              <div className="mt-6 flex gap-3">
+                <Button className="rounded-2xl" style={{ backgroundColor: colors.teal }}>Give Now</Button>
+                <Button variant="outline" className="rounded-2xl">Become a Partner</Button>
+              </div>
+            </div>
+            <div>
+              <Card className="rounded-2xl border-0 ring-1 ring-slate-200">
+                <CardHeader>
+                  <CardTitle className="text-xl">Impact Snapshot</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid sm:grid-cols-3 gap-6">
+                    {[
+                      { k: "+150", v: "Youth served" },
+                      { k: "+200", v: "Adults equipped" },
+                      { k: "+100", v: "Seniors & veterans supported" },
+                    ].map((s) => (
+                      <div key={s.v} className="p-4 rounded-xl bg-slate-50 ring-1 ring-slate-200">
+                        <div className="text-2xl font-extrabold" style={{ color: colors.deepTeal }}>{s.k}</div>
+                        <div className="text-sm text-slate-600">{s.v}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-xs text-slate-500">Illustrative goals shown; connect with us for current impact metrics.</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-16 md:py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">Contact Us</h2>
+              <p className="mt-3 text-slate-600">Invite Dr. Mancil Carroll III to speak, ask a question, or share a prayer request.</p>
+              <div className="mt-6 space-y-3 text-slate-700">
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4" /> info@mc3ministries.org</p>
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4" /> (555) 555-0130</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /> North Texas • Dallas–Fort Worth</p>
+              </div>
+              <div className="mt-6 flex gap-4 text-slate-500">
+                <a href="#" aria-label="Facebook" className="hover:text-slate-700"><Facebook className="h-5 w-5" /></a>
+                <a href="#" aria-label="Instagram" className="hover:text-slate-700"><Instagram className="h-5 w-5" /></a>
+                <a href="#" aria-label="LinkedIn" className="hover:text-slate-700"><Linkedin className="h-5 w-5" /></a>
+              </div>
+            </div>
+            <Card className="rounded-2xl border-0 ring-1 ring-slate-200">
+              <CardHeader>
+                <CardTitle>Send a Message</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form className="grid gap-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <Input placeholder="First name" />
+                    <Input placeholder="Last name" />
+                  </div>
+                  <Input type="email" placeholder="Email" />
+                  <Textarea placeholder="How can we pray for you or serve your event?" rows={5} />
+                  <Button className="rounded-2xl" style={{ backgroundColor: colors.teal }}>Send</Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid md:grid-cols-3 gap-8">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-8 grid place-items-center rounded-xl ring-1 ring-slate-200" style={{ background: colors.deepTeal }}>
+                <span className="text-white text-xs font-black">MC3</span>
+              </div>
+              <span className="font-semibold">MC3 Ministries</span>
+            </div>
+            <p className="mt-3 text-sm text-slate-600">© {new Date().getFullYear()} MC3 Ministries. All rights reserved.</p>
+          </div>
+          <div className="text-sm">
+            <h3 className="font-semibold">Quick Links</h3>
+            <ul className="mt-3 space-y-2">
+              <li><a href="#mission" className="hover:underline">Mission</a></li>
+              <li><a href="#ministries" className="hover:underline">Ministries</a></li>
+              <li><a href="#partner" className="hover:underline">Partner</a></li>
+              <li><a href="#contact" className="hover:underline">Contact</a></li>
+            </ul>
+          </div>
+          <div className="text-sm">
+            <h3 className="font-semibold">Newsletter</h3>
+            <p className="mt-3 text-slate-600">Get monthly updates, teachings, and opportunities to serve.</p>
+            <div className="mt-3 flex gap-2">
+              <Input placeholder="Your email" className="max-w-xs" />
+              <Button className="rounded-2xl" style={{ backgroundColor: colors.teal }}>Subscribe</Button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
